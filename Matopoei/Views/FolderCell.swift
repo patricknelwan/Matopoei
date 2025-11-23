@@ -1,6 +1,7 @@
 import UIKit
 
 class FolderCell: UICollectionViewCell {
+    private let glassBackground = GlassView()
     private let imageView = UIImageView()
     private let titleLabel = UILabel()
     private let countLabel = UILabel()
@@ -16,10 +17,8 @@ class FolderCell: UICollectionViewCell {
     }
     
     private func setupViews() {
-        contentView.backgroundColor = .systemGray6
-        contentView.layer.cornerRadius = 8
-        contentView.layer.borderWidth = 2
-        contentView.layer.borderColor = UIColor.systemBlue.withAlphaComponent(0.3).cgColor
+        contentView.backgroundColor = .clear
+        // Glass background handles styling
         
         // Folder icon
         imageView.image = UIImage(systemName: "folder.fill")
@@ -35,15 +34,23 @@ class FolderCell: UICollectionViewCell {
         countLabel.textAlignment = .center
         countLabel.textColor = .secondaryLabel
         
+        contentView.addSubview(glassBackground)
         contentView.addSubview(imageView)
         contentView.addSubview(titleLabel)
         contentView.addSubview(countLabel)
+        
+        glassBackground.translatesAutoresizingMaskIntoConstraints = false
         
         imageView.translatesAutoresizingMaskIntoConstraints = false
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         countLabel.translatesAutoresizingMaskIntoConstraints = false
         
         NSLayoutConstraint.activate([
+            glassBackground.topAnchor.constraint(equalTo: contentView.topAnchor),
+            glassBackground.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            glassBackground.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            glassBackground.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
+            
             imageView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 40),
             imageView.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             imageView.widthAnchor.constraint(equalToConstant: 80),

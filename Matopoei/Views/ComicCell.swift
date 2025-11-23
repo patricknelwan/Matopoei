@@ -2,6 +2,7 @@ import UIKit
 
 class ComicCell: UICollectionViewCell {
     
+    private let glassBackground = GlassView()
     private let imageView = UIImageView()
     private let titleLabel = UILabel()
     private let progressView = UIProgressView()
@@ -36,22 +37,29 @@ class ComicCell: UICollectionViewCell {
         progressView.progressTintColor = .systemBlue
         progressView.trackTintColor = .systemGray4
         
+        contentView.addSubview(glassBackground)
         contentView.addSubview(imageView)
         contentView.addSubview(titleLabel)
         contentView.addSubview(pageCountLabel)
         contentView.addSubview(progressView)
         
+        glassBackground.translatesAutoresizingMaskIntoConstraints = false
         imageView.translatesAutoresizingMaskIntoConstraints = false
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         pageCountLabel.translatesAutoresizingMaskIntoConstraints = false
         progressView.translatesAutoresizingMaskIntoConstraints = false
         
         NSLayoutConstraint.activate([
-            imageView.topAnchor.constraint(equalTo: contentView.topAnchor),
-            imageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-            imageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            glassBackground.topAnchor.constraint(equalTo: contentView.topAnchor),
+            glassBackground.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            glassBackground.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            glassBackground.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
+            
+            imageView.topAnchor.constraint(equalTo: glassBackground.topAnchor, constant: 8),
+            imageView.leadingAnchor.constraint(equalTo: glassBackground.leadingAnchor, constant: 8),
+            imageView.trailingAnchor.constraint(equalTo: glassBackground.trailingAnchor, constant: -8),
             // Fixed height instead of aspect ratio to avoid constraint conflicts
-            imageView.heightAnchor.constraint(equalToConstant: 240),
+            imageView.heightAnchor.constraint(equalToConstant: 220),
             
             titleLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 4),
             titleLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 4),

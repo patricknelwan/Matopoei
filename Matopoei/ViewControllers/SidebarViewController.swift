@@ -32,7 +32,7 @@ enum MainMenuItem: Int, CaseIterable {
     }
 }
 
-class SidebarViewController: UIViewController {
+class SidebarViewController: BaseViewController {
     
     private var tableView: UITableView!
     private let comicStorage = ComicStorage()
@@ -52,9 +52,10 @@ class SidebarViewController: UIViewController {
     
     private func setupUI() {
         title = "Matopoei"
-        view.backgroundColor = .systemBackground
+        // Background handled by BaseViewController
         
         tableView = UITableView(frame: view.bounds, style: .plain)
+        tableView.backgroundColor = .clear
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "SidebarCell")

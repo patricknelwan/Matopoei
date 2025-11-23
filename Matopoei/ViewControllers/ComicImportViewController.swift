@@ -1,7 +1,7 @@
 import UIKit
 import UniformTypeIdentifiers
 
-class ComicImportViewController: UIViewController {
+class ComicImportViewController: BaseViewController {
     
     private let comicStorage = ComicStorage()
     
@@ -13,7 +13,7 @@ class ComicImportViewController: UIViewController {
     
     private func setupUI() {
         title = "Import Comics"
-        view.backgroundColor = .systemBackground
+        // Background handled by BaseViewController
         
         navigationItem.rightBarButtonItem = UIBarButtonItem(
             title: "Import",

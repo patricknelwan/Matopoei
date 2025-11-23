@@ -1,6 +1,6 @@
 import UIKit
 
-class ReadingNowViewController: UIViewController {
+class ReadingNowViewController: BaseViewController {
     
     private var tableView: UITableView!
     private var currentlyReading: [ComicBook] = []
@@ -19,14 +19,16 @@ class ReadingNowViewController: UIViewController {
     
     private func setupUI() {
         title = "Reading Now"
-        view.backgroundColor = .systemBackground
+        // Background handled by BaseViewController
         
         tableView = UITableView(frame: view.bounds)
+        tableView.backgroundColor = .clear
         tableView.delegate = self
         tableView.dataSource = self
         tableView.register(CurrentlyReadingCell.self, forCellReuseIdentifier: "ReadingCell")
         tableView.rowHeight = UITableView.automaticDimension
         tableView.estimatedRowHeight = 120
+        tableView.separatorStyle = .none // Remove separators for card look
         
         view.addSubview(tableView)
         

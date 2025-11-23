@@ -1,6 +1,6 @@
 import UIKit
 
-class LibraryViewController: UIViewController {
+class LibraryViewController: BaseViewController {
     
     private var collectionView: UICollectionView!
     private var libraryItems: [LibraryItem] = []
@@ -60,7 +60,7 @@ class LibraryViewController: UIViewController {
         collectionView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         collectionView.delegate = self
         collectionView.dataSource = self
-        collectionView.backgroundColor = .systemBackground
+        collectionView.backgroundColor = .clear
         
         // Register both cell types
         collectionView.register(ComicCell.self, forCellWithReuseIdentifier: "ComicCell")
@@ -98,7 +98,7 @@ class LibraryViewController: UIViewController {
         }
         
         navigationController?.navigationBar.prefersLargeTitles = true
-        view.backgroundColor = .systemBackground
+        // Background handled by BaseViewController
         comicImporter.delegate = self
         
         // Add import button (only show in main library, not in folders)

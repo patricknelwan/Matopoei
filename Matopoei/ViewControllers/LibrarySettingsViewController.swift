@@ -4,7 +4,7 @@ protocol LibrarySettingsDelegate: AnyObject {
     func didUpdateLibrarySettings(_ settings: LibrarySettings)
 }
 
-class LibrarySettingsViewController: UIViewController {
+class LibrarySettingsViewController: BaseViewController {
     
     weak var delegate: LibrarySettingsDelegate?
     private let settingsManager = LibrarySettingsManager()
@@ -33,7 +33,7 @@ class LibrarySettingsViewController: UIViewController {
     }
     
     private func setupUI() {
-        view.backgroundColor = .systemBackground
+        // Background handled by BaseViewController
         title = "Library Layout"
         
         navigationItem.rightBarButtonItem = UIBarButtonItem(
@@ -125,7 +125,7 @@ class LibrarySettingsViewController: UIViewController {
     }
     
     private func createSliderContainer(label: UILabel, slider: UISlider, valueLabel: UILabel) -> UIView {
-        let container = UIView()
+        let container = GlassView()
         
         let topStack = UIStackView(arrangedSubviews: [label, valueLabel])
         topStack.axis = .horizontal
@@ -139,10 +139,10 @@ class LibrarySettingsViewController: UIViewController {
         container.addSubview(mainStack)
         
         NSLayoutConstraint.activate([
-            mainStack.topAnchor.constraint(equalTo: container.topAnchor),
-            mainStack.leadingAnchor.constraint(equalTo: container.leadingAnchor),
-            mainStack.trailingAnchor.constraint(equalTo: container.trailingAnchor),
-            mainStack.bottomAnchor.constraint(equalTo: container.bottomAnchor)
+            mainStack.topAnchor.constraint(equalTo: container.topAnchor, constant: 16),
+            mainStack.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 16),
+            mainStack.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -16),
+            mainStack.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -16)
         ])
         
         return container

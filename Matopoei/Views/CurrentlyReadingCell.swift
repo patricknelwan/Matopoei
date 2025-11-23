@@ -2,6 +2,8 @@ import UIKit
 
 class CurrentlyReadingCell: UITableViewCell {
     
+    private let glassBackground = GlassView()
+    
     private let thumbnailImageView: UIImageView = {
         let imageView = UIImageView()
         imageView.contentMode = .scaleAspectFill
@@ -58,19 +60,30 @@ class CurrentlyReadingCell: UITableViewCell {
     
     private func setupViews() {
         selectionStyle = .none
+        backgroundColor = .clear
+        contentView.backgroundColor = .clear
         
+        contentView.addSubview(glassBackground)
         contentView.addSubview(thumbnailImageView)
         contentView.addSubview(titleLabel)
         contentView.addSubview(subtitleLabel)
         contentView.addSubview(progressView)
         contentView.addSubview(continueButton)
         
+        glassBackground.translatesAutoresizingMaskIntoConstraints = false
+        
         // Fixed constraints
         NSLayoutConstraint.activate([
+            // Glass Background (Card style)
+            glassBackground.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 8),
+            glassBackground.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
+            glassBackground.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
+            glassBackground.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8),
+            
             // Thumbnail - use flexible constraints instead of fixed height
-            thumbnailImageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 16),
-            thumbnailImageView.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 12),
-            thumbnailImageView.bottomAnchor.constraint(lessThanOrEqualTo: contentView.bottomAnchor, constant: -12),
+            thumbnailImageView.leadingAnchor.constraint(equalTo: glassBackground.leadingAnchor, constant: 16),
+            thumbnailImageView.topAnchor.constraint(equalTo: glassBackground.topAnchor, constant: 12),
+            thumbnailImageView.bottomAnchor.constraint(lessThanOrEqualTo: glassBackground.bottomAnchor, constant: -12),
             thumbnailImageView.widthAnchor.constraint(equalToConstant: 60),
             // Remove fixed height - let it be flexible
             thumbnailImageView.heightAnchor.constraint(lessThanOrEqualToConstant: 90),
@@ -93,8 +106,8 @@ class CurrentlyReadingCell: UITableViewCell {
             progressView.bottomAnchor.constraint(lessThanOrEqualTo: contentView.bottomAnchor, constant: -16),
             
             // Continue button
-            continueButton.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -16),
-            continueButton.centerYAnchor.constraint(equalTo: contentView.centerYAnchor),
+            continueButton.trailingAnchor.constraint(equalTo: glassBackground.trailingAnchor, constant: -16),
+            continueButton.centerYAnchor.constraint(equalTo: glassBackground.centerYAnchor),
             continueButton.widthAnchor.constraint(equalToConstant: 80)
         ])
     }
